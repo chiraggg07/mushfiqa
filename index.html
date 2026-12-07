@@ -84,6 +84,7 @@ h2{font-family:'Pacifico',cursive;color:var(--deep);font-size:clamp(28px,7.5vw,4
 
 /* ---------- question ---------- */
 #ask .q{font-family:'Pacifico',cursive;font-size:clamp(32px,9vw,58px);color:var(--deep);line-height:1.25;margin:18px 0 6px}
+#hs{width:100%;max-width:230px;display:block;margin:0 auto;overflow:visible}
 #ask .face{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:6px solid #fff;box-shadow:0 0 0 6px var(--pink),0 14px 30px rgba(176,23,79,.3);animation:beat 1.6s infinite}
 .btns{position:relative;height:170px;margin-top:20px}
 .btn{position:absolute;top:30px;border:0;border-radius:999px;font-family:'Quicksand';font-weight:700;cursor:pointer;transition:transform .2s,left .25s,top .25s;box-shadow:0 6px 0 rgba(0,0,0,.15)}
@@ -218,6 +219,17 @@ footer{text-align:center;font-family:'Caveat',cursive;font-size:22px;padding:40p
     <div class="card">
       <img class="face" src="images/flower.jpg" alt="Mushfiqa">
       <div class="q">Mushfiqa, will you be my girl?</div>
+      <div class="lead" style="margin:4px 0 0">she'll hold this handstand until you say yes 🤸‍♀️</div>
+      <svg id="hs" viewBox="0 20 300 350" aria-label="cartoon Mushfiqa in a handstand">
+        <rect x="20" y="342" width="260" height="6" rx="3" fill="#b0174f" opacity=".18"/>
+        <g id="hsWrap">
+          <g id="hsDoll"></g>
+          <path d="M124 6 L118 -80 M176 6 L182 -80" stroke="#d29676" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="118" cy="-82" r="8.5" fill="#c98a66"/><circle cx="182" cy="-82" r="8.5" fill="#c98a66"/>
+        </g>
+        <g id="stars" opacity="0" font-size="22"><text x="95" y="175">⭐</text><text x="185" y="165">💫</text><text x="140" y="150">⭐</text></g>
+        <text id="oof" x="150" y="80" text-anchor="middle" font-family="Pacifico" font-size="34" fill="#b0174f" opacity="0">oof 😵</text>
+      </svg>
       <div id="noMsg"></div>
       <div class="btns" id="btns">
         <button class="btn" id="yes">YES 💗</button>
@@ -259,6 +271,7 @@ const PICS = [
   ["gym.jpg","gym girl era"],
   ["beef.jpg","the beef haul 🥩"],
   ["bored.jpg","baby mushfiqa was bored 😑"],
+  ["handstand.jpg","upside down and still the prettiest 🤸‍♀️"],
 ];
 /* ====================== */
 
@@ -414,9 +427,32 @@ $('#lightbox').onclick = () => $('#lightbox').classList.remove('on');
 /* ---------- will you be my girl ---------- */
 const NO_LINES = ['are you sure? 🥺','wrong button babe','try again 😤','Mushfiqa pls 😭','the YES is right there','not an option sorry','I\'ll do 100 muscle ups','pretty please 🥹'];
 let noTries = 0;
+/* handstand doll: a copy of the avatar with its own ids */
+$('#hsDoll').innerHTML = $('#body').innerHTML.replace(/id="(\w+)"/g, 'id="h_$1"');
+const HS = {r:180, cy:200, legs:1, busy:false};
+function hsDraw(){
+  $('#hsWrap').setAttribute('transform', `translate(150 ${HS.cy}) rotate(${HS.r}) translate(-150 -60)`);
+  $('#h_legs').setAttribute('transform', `translate(0 108) scale(1 ${HS.legs}) translate(0 -108)`);
+}
+function hsTween(to, ms, arc=0){ const from={...HS}; return new Promise(res=>{ const t0=performance.now(); (function f(now){ const p=Math.min(1,(now-t0)/ms), e=ease(p);
+  HS.r = from.r+(to.r-from.r)*e; HS.cy = from.cy+(to.cy-from.cy)*e - Math.sin(p*Math.PI)*arc; HS.legs = from.legs+(to.legs-from.legs)*e; hsDraw(); p<1?requestAnimationFrame(f):res(); })(t0); }); }
+async function fall(){
+  if (HS.busy) return; HS.busy = true;
+  for (const w of [188,173,192,168]) await hsTween({r:w,cy:200,legs:1}, 110);
+  await hsTween({r:360,cy:280,legs:.25}, 520, 40);           // tips over onto her butt
+  $('#h_mouth').setAttribute('d','M143 -26 Q150 -32 157 -26');
+  $('#oof').setAttribute('opacity',1); $('#stars').setAttribute('opacity',1);
+  for (const d of [6,-4,0]) await hsTween({r:360,cy:280+d,legs:.25}, 90);
+  await new Promise(r=>setTimeout(r,1300));
+  $('#oof').setAttribute('opacity',0); $('#stars').setAttribute('opacity',0);
+  $('#h_mouth').setAttribute('d','M143 -29 Q150 -23 157 -29');
+  await hsTween({r:540,cy:200,legs:1}, 600, 60);              // flips back up
+  HS.r = 180; HS.busy = false;
+}
+(function hsIdle(){ if (!HS.busy){ HS.r = 180 + Math.sin(performance.now()/450)*2.5; hsDraw(); } requestAnimationFrame(hsIdle); })();
 function dodge(e){
   if (e) e.preventDefault();
-  noTries++;
+  noTries++; fall();
   const box = $('#btns').getBoundingClientRect(), no = $('#no');
   no.style.left = rand(0, box.width - no.offsetWidth) + 'px';
   no.style.top = rand(0, box.height - no.offsetHeight) + 'px';
