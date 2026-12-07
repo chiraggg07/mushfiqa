@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Mushfiqa 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4f8b;--deep:#b0174f;--wine:#5a0f2e;--blush:#ffe3ee;--cream:#fff7fa}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',system-ui,sans-serif;color:var(--wine);background:linear-gradient(160deg,#ffd6e7 0%,#ffeaf2 35%,#ffc2d9 70%,#ffb3cf 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+body.locked{overflow:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+.script{font-family:'Pacifico',cursive}
+.hand{font-family:'Caveat',cursive}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle at 50% 40%,#ff8fb5 0%,#e0336f 55%,#7a0d36 100%);color:#fff;text-align:center;transition:opacity 1s ease,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro h1{font-family:'Pacifico',cursive;font-size:clamp(34px,9vw,64px);text-shadow:0 4px 20px rgba(0,0,0,.25)}
+#intro p{font-size:18px;opacity:.9}
+.envelope{position:relative;width:220px;height:150px;cursor:pointer;animation:bob 2.2s ease-in-out infinite}
+.envelope .body{position:absolute;inset:0;background:#fff0f5;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.envelope .flap{position:absolute;left:0;top:0;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-top:85px solid #ffc6da;transform-origin:top;transition:transform .6s ease;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.1))}
+.envelope .seal{position:absolute;left:50%;top:62px;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:22px;z-index:3;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0;transition:opacity .2s}
+.tap{display:inline-block;padding:12px 26px;border-radius:999px;background:#fff;color:var(--deep);font-weight:700;font-size:18px;box-shadow:0 6px 0 rgba(0,0,0,.15);animation:pulse 1.4s ease-in-out infinite;cursor:pointer;border:0}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+#kiss{position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#kiss .lips{font-size:0;transform:scale(0);}
+#kiss.go .lips{animation:smooch 1.6s cubic-bezier(.2,1.4,.4,1) forwards}
+#kiss .mwah{font-family:'Pacifico',cursive;color:#fff;font-size:clamp(40px,12vw,90px);opacity:0;text-shadow:0 4px 18px rgba(176,23,79,.8)}
+#kiss.go .mwah{animation:mwah 1.6s ease .5s forwards}
+@keyframes smooch{0%{font-size:160px;transform:scale(0) rotate(-30deg)}45%{font-size:160px;transform:scale(1.5) rotate(8deg)}60%{font-size:160px;transform:scale(1.15) rotate(0)}75%{font-size:160px;transform:scale(1.35)}100%{font-size:160px;transform:scale(1.2)}}
+@keyframes mwah{0%{opacity:0;transform:translateY(20px) scale(.6)}40%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:1;transform:scale(1)}}
+.stamp{position:fixed;z-index:61;font-size:54px;pointer-events:none;animation:stamp .5s ease-out forwards;opacity:0}
+@keyframes stamp{0%{transform:scale(3) rotate(var(--r));opacity:0}100%{transform:scale(1) rotate(var(--r));opacity:.9}}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px 120px}
+section{padding:70px 0 20px;text-align:center}
+.card{background:rgba(255,255,255,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:28px;padding:30px 22px;box-shadow:0 20px 50px rgba(176,23,79,.15);border:2px solid rgba(255,255,255,.9)}
+.hero h1{font-family:'Pacifico',cursive;font-size:clamp(46px,13vw,96px);color:var(--deep);line-height:1.15;text-shadow:3px 3px 0 #fff}
+.hero .sub{font-family:'Caveat',cursive;font-size:clamp(24px,6vw,34px);margin-top:10px}
+.hero .heart{display:inline-block;animation:beat 1.1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+h2{font-family:'Pacifico',cursive;color:var(--deep);font-size:clamp(28px,7.5vw,44px);margin-bottom:8px}
+.lead{font-family:'Caveat',cursive;font-size:24px;margin-bottom:18px}
+.scroll-hint{margin-top:34px;font-size:15px;opacity:.75;animation:bob 2s infinite}
+
+/* ---------- avatar ---------- */
+#avatarWrap{position:relative;max-width:340px;margin:0 auto;cursor:pointer;user-select:none;touch-action:manipulation}
+#avatar{width:100%;height:auto;display:block;overflow:visible}
+.counter{display:inline-flex;gap:8px;align-items:center;margin-top:6px;padding:8px 18px;border-radius:999px;background:var(--deep);color:#fff;font-weight:700}
+.bubble{position:absolute;left:50%;top:2%;transform:translate(-50%,0) scale(0);background:#fff;color:var(--deep);padding:8px 14px;border-radius:18px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.bubble.show{transform:translate(-50%,0) scale(1)}
+.pop{position:fixed;pointer-events:none;z-index:70;font-size:26px;animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+
+/* ---------- loves ---------- */
+.loves{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.love{perspective:800px;height:150px;cursor:pointer}
+.love .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.love.flip .in{transform:rotateY(180deg)}
+.love .f,.love .b{position:absolute;inset:0;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 20px rgba(176,23,79,.15)}
+.love .f{background:linear-gradient(135deg,#ff7aa8,#ff4f8b);color:#fff;font-size:42px;flex-direction:column;gap:4px}
+.love .f small{font-size:13px;font-weight:700;opacity:.9}
+.love .b{background:#fff;transform:rotateY(180deg);font-family:'Caveat',cursive;font-size:21px;line-height:1.15;color:var(--wine)}
+
+/* ---------- gallery ---------- */
+.gallery{columns:2 160px;column-gap:16px}
+.polaroid{break-inside:avoid;display:inline-block;width:100%;background:#fff;padding:10px 10px 6px;margin:0 0 18px;border-radius:6px;box-shadow:0 10px 24px rgba(90,15,46,.18);transform:rotate(var(--r));transition:transform .3s;cursor:zoom-in}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid img{width:100%;display:block;border-radius:3px}
+.polaroid p{font-family:'Caveat',cursive;font-size:22px;padding:6px 0 2px}
+#lightbox{position:fixed;inset:0;z-index:80;background:rgba(60,5,25,.85);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:88vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* ---------- question ---------- */
+#ask .q{font-family:'Pacifico',cursive;font-size:clamp(32px,9vw,58px);color:var(--deep);line-height:1.25;margin:18px 0 6px}
+#ask .face{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:6px solid #fff;box-shadow:0 0 0 6px var(--pink),0 14px 30px rgba(176,23,79,.3);animation:beat 1.6s infinite}
+.btns{position:relative;height:170px;margin-top:20px}
+.btn{position:absolute;top:30px;border:0;border-radius:999px;font-family:'Quicksand';font-weight:700;cursor:pointer;transition:transform .2s,left .25s,top .25s;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+#yes{left:18%;background:var(--pink);color:#fff;font-size:22px;padding:14px 34px;z-index:2}
+#no{left:58%;background:#fff;color:var(--deep);font-size:18px;padding:12px 28px;border:2px solid var(--deep)}
+#noMsg{font-family:'Caveat',cursive;font-size:24px;min-height:30px}
+#yay{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;background:radial-gradient(circle,#ff8fb5,#e0336f 70%);color:#fff}
+#yay.on{display:flex;animation:fadeIn .6s}
+#yay h1{font-family:'Pacifico',cursive;font-size:clamp(44px,13vw,90px)}
+#yay p{font-family:'Caveat',cursive;font-size:clamp(24px,6.5vw,36px);max-width:560px;margin-top:10px}
+#yay img{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:6px solid #fff;margin-bottom:16px}
+#yay .close{margin-top:26px}
+@keyframes fadeIn{from{opacity:0}}
+
+#musicBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer;display:none}
+#musicBtn.on{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;font-family:'Caveat',cursive;font-size:22px;padding:40px 0 10px;position:relative;z-index:1}
+</style>
+</head>
+<body class="locked">
+<canvas id="hearts"></canvas>
+
+<div id="intro">
+  <h1>Hi Mushfiqa</h1>
+  <div class="envelope" id="env"><div class="body"></div><div class="flap"></div><div class="seal">♥</div></div>
+  <button class="tap" id="enter">tap to enter 💌</button>
+  <p>(turn your sound up)</p>
+</div>
+<div id="kiss"><div class="lips">💋</div><div class="mwah">mwah!</div></div>
+
+<main>
+  <section class="hero">
+    <h1>Mushfiqa <span class="heart">💗</span></h1>
+    <div class="sub">I made you a whole website because you're that girl</div>
+    <div class="scroll-hint">scroll down ↓</div>
+  </section>
+
+  <section id="muscle">
+    <div class="card">
+      <h2>Mini Mushfiqa</h2>
+      <div class="lead">tap her, she'll do a muscle up 💪</div>
+      <div id="avatarWrap">
+        <div class="bubble" id="bubble">easy 😮‍💨</div>
+        <svg id="avatar" viewBox="0 -95 300 470" aria-label="cartoon Mushfiqa doing a muscle up">
+          <defs>
+            <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#c98a66"/><stop offset=".5" stop-color="#dda283"/><stop offset="1" stop-color="#c98a66"/></linearGradient>
+            <radialGradient id="cheek"><stop offset="0" stop-color="#ff6b9a" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b9a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- rig -->
+          <rect x="22" y="72" width="10" height="310" rx="4" fill="#8a8f99"/>
+          <rect x="268" y="72" width="10" height="310" rx="4" fill="#8a8f99"/>
+          <ellipse cx="150" cy="378" rx="120" ry="8" fill="#b0174f" opacity=".12"/>
+          <g id="body">
+            <!-- back hair -->
+            <path d="M118 -55 C96 -30 104 0 98 22 C94 40 104 52 112 58 C118 44 122 30 124 12 L176 12 C178 30 182 44 188 58 C196 52 206 40 202 22 C196 0 204 -30 182 -55 Z" fill="#1b1013"/>
+            <!-- legs -->
+            <g id="legs">
+              <path d="M134 108 L134 178" stroke="#d29676" stroke-width="15" stroke-linecap="round"/>
+              <path d="M166 108 L166 178" stroke="#d29676" stroke-width="15" stroke-linecap="round"/>
+              <rect x="126" y="170" width="16" height="16" rx="5" fill="#1d1d22"/>
+              <rect x="158" y="170" width="16" height="16" rx="5" fill="#1d1d22"/>
+              <ellipse cx="134" cy="190" rx="11" ry="6" fill="#fff"/>
+              <ellipse cx="166" cy="190" rx="11" ry="6" fill="#fff"/>
+            </g>
+            <!-- torso -->
+            <path d="M124 2 C120 30 130 52 132 70 C130 80 128 88 128 96 L172 96 C172 88 170 80 168 70 C170 52 180 30 176 2 Z" fill="url(#skin)"/>
+            <path d="M144 56 Q150 60 156 56" stroke="#a86b4c" stroke-width="1.5" fill="none" opacity=".6"/>
+            <path d="M150 62 L150 80" stroke="#a86b4c" stroke-width="1.2" opacity=".35"/>
+            <!-- shorts -->
+            <path d="M127 86 L173 86 L176 122 L153 122 L150 104 L147 122 L124 122 Z" fill="#17171c"/>
+            <rect x="127" y="84" width="46" height="6" rx="2" fill="#2b2b33"/>
+            <!-- sports bra -->
+            <path d="M125 12 C132 8 168 8 175 12 L173 40 C162 46 138 46 127 40 Z" fill="#e8337c"/>
+            <path d="M127 38 C138 44 162 44 173 38 L173 42 C162 48 138 48 127 42 Z" fill="#b51f5d"/>
+            <path d="M136 10 L130 0 M164 10 L170 0" stroke="#e8337c" stroke-width="4" stroke-linecap="round"/>
+            <!-- neck + head -->
+            <rect x="143" y="-18" width="14" height="22" rx="5" fill="#c98a66"/>
+            <ellipse cx="150" cy="-44" rx="26" ry="29" fill="#dda283"/>
+            <!-- face -->
+            <g id="face">
+              <path d="M134 -54 Q141 -58 147 -55" stroke="#1b1013" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M153 -55 Q159 -58 166 -54" stroke="#1b1013" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <g id="eyes">
+                <ellipse cx="141" cy="-45" rx="3.8" ry="4.6" fill="#2a1410"/>
+                <ellipse cx="159" cy="-45" rx="3.8" ry="4.6" fill="#2a1410"/>
+                <circle cx="142.3" cy="-46.6" r="1.3" fill="#fff"/>
+                <circle cx="160.3" cy="-46.6" r="1.3" fill="#fff"/>
+                <path d="M136 -48 L134 -50 M146 -49 L147 -51 M154 -49 L153 -51 M164 -48 L166 -50" stroke="#1b1013" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+              <circle cx="135" cy="-35" r="7" fill="url(#cheek)"/>
+              <circle cx="165" cy="-35" r="7" fill="url(#cheek)"/>
+              <path d="M149 -40 Q150 -36 152 -37" stroke="#a86b4c" stroke-width="1.4" fill="none"/>
+              <path id="mouth" d="M143 -29 Q150 -23 157 -29" stroke="#b0174f" stroke-width="2.6" fill="#ff8fab" stroke-linecap="round"/>
+            </g>
+            <!-- front hair -->
+            <path d="M122 -46 C120 -78 178 -82 179 -46 C176 -60 166 -68 152 -66 C146 -58 136 -52 124 -38 Z" fill="#1b1013"/>
+            <path d="M124 -40 C116 -20 124 -2 116 14" stroke="#1b1013" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M177 -44 C186 -22 176 -4 186 14" stroke="#1b1013" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <!-- hibiscus -->
+            <g transform="translate(174 -64)">
+              <g fill="#ff3fa4"><ellipse rx="7" ry="11" transform="rotate(0) translate(0 -8)"/><ellipse rx="7" ry="11" transform="rotate(72) translate(0 -8)"/><ellipse rx="7" ry="11" transform="rotate(144) translate(0 -8)"/><ellipse rx="7" ry="11" transform="rotate(216) translate(0 -8)"/><ellipse rx="7" ry="11" transform="rotate(288) translate(0 -8)"/></g>
+              <circle r="4" fill="#ffd23f"/>
+            </g>
+          </g>
+          <!-- arms drawn by JS -->
+          <path id="armL" fill="none" stroke="#d29676" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="armR" fill="none" stroke="#d29676" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- bar -->
+          <rect x="18" y="74" width="264" height="12" rx="6" fill="#c3c8d1" stroke="#7b818c" stroke-width="2"/>
+          <circle id="fistL" r="8.5" fill="#c98a66"/>
+          <circle id="fistR" r="8.5" fill="#c98a66"/>
+        </svg>
+      </div>
+      <div class="counter">muscle ups: <span id="count">0</span></div>
+    </div>
+  </section>
+
+  <section id="loves">
+    <h2>Things I love about you</h2>
+    <div class="lead">tap each heart 💌</div>
+    <div class="loves" id="loveGrid"></div>
+  </section>
+
+  <section id="pics">
+    <h2>My favourite girl</h2>
+    <div class="lead">a few of my favourite pics of you</div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="ask">
+    <div class="card">
+      <img class="face" src="images/flower.jpg" alt="Mushfiqa">
+      <div class="q">Mushfiqa, will you be my girl?</div>
+      <div id="noMsg"></div>
+      <div class="btns" id="btns">
+        <button class="btn" id="yes">YES 💗</button>
+        <button class="btn" id="no">no</button>
+      </div>
+    </div>
+  </section>
+  <footer>made with way too much love, by Chirag 💗</footer>
+</main>
+
+<div id="lightbox"><img alt=""></div>
+<div id="yay">
+  <img src="images/flower.jpg" alt="">
+  <h1>YAYYYY 💗</h1>
+  <p>Best decision you've ever made. You're officially my girl, no take-backs. I love you Mushfiqa 💋</p>
+  <button class="tap close" id="closeYay">ok but scroll back up 🥰</button>
+</div>
+<button id="musicBtn" aria-label="toggle music">♪</button>
+<audio id="song" src="insomnia.mp3" loop preload="auto"></audio>
+
+<script>
+/* ===== EDIT THESE ===== */
+const LOVES = [
+  ["😊","Your smile, especially when you're trying not to smile"],
+  ["💪","You do muscle ups like it's nothing. Stronger than me fr"],
+  ["🎧","Your phonk playlist at full volume"],
+  ["🌺","Flower-in-your-hair beach you"],
+  ["✈️","\"Punta Cana is calling\" energy"],
+  ["🥩","You carry 10 lbs of ground beef like a trophy"],
+  ["😑","Even your bored face is cute (I have proof)"],
+  ["🏋️","How hard you work at the gym"],
+  ["💗","How you make every day better just by being in it"],
+];
+const PICS = [
+  ["flower.jpg","flower girl 🌺"],
+  ["puntacana.jpg","punta cana is calling ✈️"],
+  ["flex.jpg","those back gains 💪"],
+  ["girls.jpg","the prettiest one (left) 😍"],
+  ["gym.jpg","gym girl era"],
+  ["beef.jpg","the beef haul 🥩"],
+  ["bored.jpg","baby mushfiqa was bored 😑"],
+];
+/* ====================== */
+
+const $ = s => document.querySelector(s);
+const rand = (a,b) => a + Math.random()*(b-a);
+
+/* ---------- floating hearts background ---------- */
+(() => {
+  const c = $('#hearts'), x = c.getContext('2d');
+  let W, H, hs = [];
+  const fit = () => { W = c.width = innerWidth*devicePixelRatio; H = c.height = innerHeight*devicePixelRatio; };
+  fit(); addEventListener('resize', fit);
+  const colors = ['#ff4f8b','#ff86ad','#ffb3cb','#e0336f','#ffffff'];
+  const mk = (y) => ({x: rand(0,W), y: y ?? H + 30, s: rand(8,22)*devicePixelRatio, v: rand(.3,1.1)*devicePixelRatio, w: rand(0,6.28), c: colors[Math.random()*colors.length|0], a: rand(.25,.7)});
+  for (let i=0;i<34;i++) hs.push(mk(rand(0,H)));
+  const heart = (h) => {
+    x.save(); x.globalAlpha = h.a; x.fillStyle = h.c; x.translate(h.x + Math.sin(h.w)*12, h.y); x.scale(h.s/16, h.s/16);
+    x.beginPath(); x.moveTo(0,4); x.bezierCurveTo(-8,-4,-16,4,0,16); x.bezierCurveTo(16,4,8,-4,0,4); x.fill(); x.restore();
+  };
+  (function loop(){ x.clearRect(0,0,W,H); for (const h of hs){ h.y -= h.v; h.w += .02; if (h.y < -40) Object.assign(h, mk()); heart(h);} requestAnimationFrame(loop); })();
+})();
+
+function burst(px, py, emojis, n=14){
+  for (let i=0;i<n;i++){
+    const e = document.createElement('div'); e.className='pop';
+    e.textContent = emojis[Math.random()*emojis.length|0];
+    e.style.left = px+'px'; e.style.top = py+'px';
+    e.style.setProperty('--dx', rand(-140,140)+'px'); e.style.setProperty('--dy', rand(-200,-40)+'px'); e.style.setProperty('--r', rand(-90,90)+'deg');
+    document.body.appendChild(e); setTimeout(()=>e.remove(),1300);
+  }
+}
+
+/* ---------- music ---------- */
+const song = $('#song'); let usingSynth = false, synth = null, musicOn = false;
+function startMusic(){
+  song.volume = .75;
+  song.play().then(()=>{ musicOn = true; $('#musicBtn').classList.add('on'); })
+    .catch(()=>{ usingSynth = true; synth = phonk(); synth.start(); musicOn = true; $('#musicBtn').classList.add('on'); });
+}
+$('#musicBtn').onclick = () => {
+  musicOn = !musicOn; $('#musicBtn').classList.toggle('on', musicOn);
+  if (usingSynth) musicOn ? synth.start() : synth.stop(); else musicOn ? song.play() : song.pause();
+};
+
+/* backup phonk beat (cowbell + 808), used only if insomnia.mp3 isn't there */
+function phonk(){
+  const ac = new (window.AudioContext||window.webkitAudioContext)();
+  const master = ac.createGain(); master.gain.value = .55;
+  const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
+  const bpm = 130, step = 60/bpm/4; let nextT = 0, i = 0, timer = null;
+  const noiseBuf = ac.createBuffer(1, ac.sampleRate*.5, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let k=0;k<d.length;k++) d[k]=Math.random()*2-1;
+  const shaper = ac.createWaveShaper(); const curve = new Float32Array(1024); for (let k=0;k<1024;k++){ const v=k/512-1; curve[k]=Math.tanh(v*3.5);} shaper.curve = curve;
+  const bassG = ac.createGain(); bassG.gain.value=.7; shaper.connect(bassG); bassG.connect(master);
+  const env = (g,t,a,peak,dec) => { g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec); };
+  const kick = t => { const o=ac.createOscillator(), g=ac.createGain(); o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(42,t+.13); env(g,t,.003,1,.32); o.connect(g); g.connect(master); o.start(t); o.stop(t+.4); };
+  const noise = (t,type,f,peak,dec) => { const s=ac.createBufferSource(), fl=ac.createBiquadFilter(), g=ac.createGain(); s.buffer=noiseBuf; fl.type=type; fl.frequency.value=f; env(g,t,.002,peak,dec); s.connect(fl); fl.connect(g); g.connect(master); s.start(t); s.stop(t+dec+.05); };
+  const bass = (t,f,dur) => { const o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.setValueAtTime(f*1.5,t); o.frequency.exponentialRampToValueAtTime(f,t+.06); env(g,t,.005,.9,dur); o.connect(g); g.connect(shaper); o.start(t); o.stop(t+dur+.1); };
+  const bell = (t,f) => { const g=ac.createGain(), bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=f*2; bp.Q.value=1.2; env(g,t,.002,.32,.22);
+    [1,1.4836].forEach(m=>{ const o=ac.createOscillator(); o.type='square'; o.frequency.value=f*m; o.connect(bp); o.start(t); o.stop(t+.3); }); bp.connect(g); g.connect(master); };
+  const n = s => 440*Math.pow(2,s/12);
+  // 2-bar cowbell riff (semitones from A4, null = rest)
+  const riff = [0,null,0,null,3,null,0,7, null,5,null,3,null,2,null,null, 0,null,0,null,3,null,7,null, 8,null,7,null,5,null,3,null];
+  const roots = [55,55,43.65,49];
+  function sched(){
+    while (nextT < ac.currentTime + .12){
+      const s = i % 16, bar = (i/16|0) % 4, t = nextT;
+      if (s===0||s===6||s===10) { kick(t); bass(t, roots[bar], s===0?.55:.3); }
+      if (s===4||s===12) noise(t,'bandpass',1700,.6,.16);
+      if (s%2===0) noise(t,'highpass',8000,.18,.03); else if (bar===3 && s>12) noise(t,'highpass',8000,.12,.02);
+      const r = riff[i%32]; if (r!==null) bell(t, n(r));
+      nextT += step; i++;
+    }
+  }
+  return { start(){ ac.resume(); nextT = ac.currentTime+.05; timer = setInterval(sched, 25); }, stop(){ clearInterval(timer); ac.suspend(); } };
+}
+
+/* ---------- intro + kiss ---------- */
+function enter(){
+  if (enter.done) return; enter.done = true;
+  startMusic();
+  $('#env').classList.add('open');
+  setTimeout(()=>{
+    $('#intro').classList.add('gone');
+    $('#kiss').classList.add('go');
+    for (let k=0;k<9;k++) setTimeout(()=>{ const s=document.createElement('div'); s.className='stamp'; s.textContent='💋';
+      s.style.left = rand(5,85)+'vw'; s.style.top = rand(5,85)+'vh'; s.style.setProperty('--r', rand(-40,40)+'deg'); document.body.appendChild(s);
+      setTimeout(()=>{ s.style.transition='opacity .8s'; s.style.opacity=0; setTimeout(()=>s.remove(),800); }, 1800); }, 300 + k*140);
+    burst(innerWidth/2, innerHeight/2, ['💗','💖','💕','💋'], 26);
+  }, 650);
+  setTimeout(()=>{ $('#kiss').style.transition='opacity .8s'; $('#kiss').style.opacity=0; document.body.classList.remove('locked'); }, 3000);
+  setTimeout(()=>$('#kiss').remove(), 3900);
+  $('#musicBtn').style.display='block';
+}
+$('#enter').onclick = enter; $('#env').onclick = enter;
+
+/* ---------- avatar rig ---------- */
+const BAR = 80, HANDS = [100, 200], SH = [124, 176], L1 = 42, L2 = 40, HANG = 152, TOP = 6;
+let sy = HANG, legTilt = 0, busy = false, count = +localStorage.getItem('mu') || 0;
+$('#count').textContent = count;
+function elbow(sx, syy, hx, hy, out){
+  let dx = hx-sx, dy = hy-syy, d = Math.hypot(dx,dy); d = Math.min(Math.max(d, Math.abs(L1-L2)+1), L1+L2-.5);
+  const a = (L1*L1 - L2*L2 + d*d)/(2*d), h = Math.sqrt(Math.max(0, L1*L1-a*a));
+  const ux = dx/Math.hypot(dx,dy), uy = dy/Math.hypot(dx,dy);
+  const px = sx + a*ux, py = syy + a*uy;
+  let ex = px - h*uy, ey = py + h*ux;
+  if ((ex-150)*out < (px-150)*out) { ex = px + h*uy; ey = py - h*ux; }
+  return [ex, ey];
+}
+function draw(){
+  $('#body').setAttribute('transform', `translate(0 ${sy})`);
+  $('#legs').setAttribute('transform', `rotate(${legTilt} 150 100)`);
+  [['#armL','#fistL',0,-1],['#armR','#fistR',1,1]].forEach(([arm,fist,k,out])=>{
+    const sx = SH[k], s = sy + 6, hx = HANDS[k], hy = BAR;
+    const [ex,ey] = elbow(sx, s, hx, hy, out);
+    $(arm).setAttribute('d', `M${sx} ${s} L${ex} ${ey} L${hx} ${hy}`);
+    $(fist).setAttribute('cx', hx); $(fist).setAttribute('cy', hy);
+  });
+}
+draw();
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+function tween(from, to, ms, legs=[0,0]){ return new Promise(r=>{ const t0=performance.now(); (function f(now){ const p=Math.min(1,(now-t0)/ms), e=ease(p); sy = from+(to-from)*e; legTilt = legs[0]+(legs[1]-legs[0])*e; draw(); p<1 ? requestAnimationFrame(f) : r(); })(t0); }); }
+const LINES = ['easy 😮‍💨','light work 💪','one more?','stronger than chirag fr','phonk = +10 strength','built different','again again!','no sweat 💅'];
+function say(t){ const b=$('#bubble'); b.textContent=t; b.classList.add('show'); clearTimeout(say.t); say.t=setTimeout(()=>b.classList.remove('show'),1500); }
+async function muscleUp(ev){
+  if (busy) return; busy = true;
+  $('#mouth').setAttribute('d','M144 -28 Q150 -27 156 -28');
+  await tween(HANG, BAR+6, 650, [0,-18]);        // pull
+  await tween(BAR+6, BAR-30, 280, [-18,22]);      // transition over the bar
+  await tween(BAR-30, TOP, 420, [22,0]);          // press out
+  $('#mouth').setAttribute('d','M142 -30 Q150 -20 158 -30');
+  count++; localStorage.setItem('mu', count); $('#count').textContent = count;
+  const r = $('#avatarWrap').getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height*.25, ['💪','💗','✨','🔥'], 12);
+  say(LINES[Math.random()*LINES.length|0]);
+  await new Promise(r=>setTimeout(r,550));
+  await tween(TOP, HANG, 750, [0,6]);
+  await tween(HANG, HANG, 200, [6,0]);
+  busy = false;
+}
+$('#avatarWrap').addEventListener('click', muscleUp);
+(function idle(){ if (!busy){ const t = performance.now()/1000; legTilt = Math.sin(t*1.6)*3; draw(); } requestAnimationFrame(idle); })();
+setInterval(()=>{ const e=$('#eyes'); e.style.transformOrigin='150px -45px'; e.style.transform='scaleY(.1)'; setTimeout(()=>e.style.transform='',140); }, 3200);
+
+/* ---------- loves ---------- */
+$('#loveGrid').innerHTML = LOVES.map(([e,t],k)=>`<div class="love"><div class="in"><div class="f">${e}<small>reason #${k+1}</small></div><div class="b">${t}</div></div></div>`).join('');
+document.querySelectorAll('.love').forEach(el=>el.onclick = ev => { el.classList.toggle('flip'); if (el.classList.contains('flip')) burst(ev.clientX, ev.clientY, ['💗','💕'], 6); });
+
+/* ---------- gallery ---------- */
+$('#gallery').innerHTML = PICS.map(([f,c])=>`<figure class="polaroid" style="--r:${rand(-4,4).toFixed(1)}deg"><img loading="lazy" src="images/${f}" alt="${c}"><p>${c}</p></figure>`).join('');
+document.querySelectorAll('.polaroid img').forEach(img=>img.parentElement.onclick = ()=>{ $('#lightbox img').src = img.src; $('#lightbox').classList.add('on'); });
+$('#lightbox').onclick = () => $('#lightbox').classList.remove('on');
+
+/* ---------- will you be my girl ---------- */
+const NO_LINES = ['are you sure? 🥺','wrong button babe','try again 😤','Mushfiqa pls 😭','the YES is right there','not an option sorry','I\'ll do 100 muscle ups','pretty please 🥹'];
+let noTries = 0;
+function dodge(e){
+  if (e) e.preventDefault();
+  noTries++;
+  const box = $('#btns').getBoundingClientRect(), no = $('#no');
+  no.style.left = rand(0, box.width - no.offsetWidth) + 'px';
+  no.style.top = rand(0, box.height - no.offsetHeight) + 'px';
+  $('#yes').style.transform = `scale(${Math.min(1 + noTries*.15, 2.4)})`;
+  $('#noMsg').textContent = NO_LINES[(noTries-1) % NO_LINES.length];
+}
+$('#no').addEventListener('mouseenter', dodge);
+$('#no').addEventListener('touchstart', dodge, {passive:false});
+$('#no').addEventListener('click', dodge);
+$('#yes').onclick = () => {
+  $('#yay').classList.add('on');
+  let k = 0; const iv = setInterval(()=>{ burst(rand(0,innerWidth), rand(innerHeight*.3,innerHeight), ['💗','💖','💋','🥰','💕','✨'], 10); if (++k>12) clearInterval(iv); }, 220);
+};
+$('#closeYay').onclick = () => { $('#yay').classList.remove('on'); scrollTo({top:0}); };
+</script>
+</body>
+</html>
